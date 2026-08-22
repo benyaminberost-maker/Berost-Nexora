@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#080a0f">
+    <meta name="description" content="Berost Nexora - Modern Web Hub">
+    <meta name="application-name" content="Berost Nexora">
+
+    <title>Berost Nexora</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<!-- =========================================================
+     APP
+========================================================= -->
+
+<div id="app">
+
+    <!-- =====================================================
+         TOP BAR
+    ====================================================== -->
+
+    <header id="topBar" class="top-bar">
+
+        <!-- Brand -->
+        <div class="brand" id="brand">
+
+            <div class="brand-logo" id="brandLogo">
+                N
+            </div>
+
+            <div class="brand-text">
+                <strong>Berost</strong>
+                <span>Nexora</span>
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav id="mainNavigation" class="main-navigation">
+
+            <button
+                class="nav-button active"
+                data-page="home"
+                title="خانه"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span>خانه</span>
+            </button>
+
+            <button
+                class="nav-button"
+                data-page="bookmarks"
+                title="نشان‌شده‌ها"
+            >
+                <i class="fa-solid fa-star"></i>
+                <span>نشان‌شده‌ها</span>
+            </button>
+
+            <button
+                class="nav-button"
+                data-page="history"
+                title="تاریخچه"
+            >
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>تاریخچه</span>
+            </button>
+
+        </nav>
+
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <!-- Performance -->
+            <button
+                id="performanceButton"
+                class="icon-button"
+                title="حالت عملکرد"
+                aria-label="حالت عملکرد"
+            >
+                <i class="fa-solid fa-gauge-high"></i>
+            </button>
+
+
+            <!-- Theme -->
+            <button
+                id="themeButton"
+                class="icon-button"
+                title="تغییر حالت نمایش"
+                aria-label="تغییر حالت نمایش"
+            >
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+
+            <!-- Settings -->
+            <button
+                id="settingsButton"
+                class="icon-button"
+                title="تنظیمات"
+                aria-label="تنظیمات"
+            >
+                <i class="fa-solid fa-gear"></i>
+            </button>
+
+
+            <!-- Profile -->
+            <button
+                id="profileButton"
+                class="profile-button"
+                title="پروفایل"
+                aria-label="پروفایل"
+            >
+
+                <div id="profileAvatar" class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div
+                    id="profileName"
+                    class="profile-name"
+                >
+                    مهمان
+                </div>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main id="mainContent" class="main-content">
+
+        <!-- =================================================
+             HOME
+        ================================================== -->
+
+        <section
+            id="homePage"
+            class="page active-page"
+        >
+
+            <!-- Hero -->
+            <div id="heroSection" class="hero-section">
+
+                <div
+                    id="heroLogo"
+                    class="hero-logo"
+                >
+                    N
+                </div>
+
+                <h1>
+                    Berost
+                    <span>Nexora</span>
+                </h1>
+
+                <p>
+                    سریع‌تر جست‌وجو کن، آزادانه شخصی‌سازی کن.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 SEARCH
+            ================================================== -->
+
+            <section
+                id="searchSection"
+                class="search-section"
+            >
+
+                <div
+                    id="searchBox"
+                    class="search-box"
+                >
+
+                    <!-- Search Icon -->
+                    <button
+                        id="searchIconButton"
+                        class="search-side-button"
+                        title="جست‌وجو"
+                        aria-label="جست‌وجو"
+                    >
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+
+                    <!-- Search Input -->
+                    <input
+                        id="searchInput"
+                        type="search"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="هر چیزی را جست‌وجو کنید..."
+                        aria-label="نوار جست‌وجو"
+                    >
+
+
+                    <!-- Voice -->
+                    <button
+                        id="voiceSearchButton"
+                        class="search-side-button voice-button"
+                        title="جست‌وجوی صوتی"
+                        aria-label="جست‌وجوی صوتی"
+                    >
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+
+                    <!-- Search Engine -->
+                    <button
+                        id="engineButton"
+                        class="engine-button"
+                        title="انتخاب موتور جست‌وجو"
+                    >
+                        <span id="engineIcon">
+                            G
+                        </span>
+
+                        <span id="engineName">
+                            Google
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- Search Suggestions -->
+                <div
+                    id="searchSuggestions"
+                    class="search-suggestions"
+                    hidden
+                ></div>
+
+
+                <!-- Search Engine Menu -->
+                <div
+                    id="engineMenu"
+                    class="engine-menu"
+                    hidden
+                >
+
+                    <button data-engine="google">
+                        <span>G</span>
+                        Google
+                    </button>
+
+                    <button data-engine="bing">
+                        <span>B</span>
+                        Bing
+                    </button>
+
+                    <button data-engine="duckduckgo">
+                        <span>🦆</span>
+                        DuckDuckGo
+                    </button>
+
+                    <button data-engine="brave">
+                        <span>🦁</span>
+                        Brave Search
+                    </button>
+
+                    <button data-engine="yahoo">
+                        <span>Y</span>
+                        Yahoo
+                    </button>
+
+                    <button data-engine="ecosia">
+                        <span>E</span>
+                        Ecosia
+                    </button>
+
+                    <button data-engine="startpage">
+                        <span>S</span>
+                        Startpage
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 QUICK ACCESS
+            ================================================== -->
+
+            <section
+                id="quickAccessSection"
+                class="quick-access-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>دسترسی سریع</h2>
+                        <p>سایت‌های موردعلاقه‌ات را اینجا داشته باش</p>
+                    </div>
+
+                    <button
+                        id="addShortcutButton"
+                        class="add-button"
+                        title="افزودن سایت"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="quickAccessGrid"
+                    class="quick-access-grid"
+                >
+
+                    <!-- Google -->
+                    <button
+                        class="quick-card"
+                        data-url="https://www.google.com"
+                        data-name="Google"
+                    >
+                        <div class="quick-icon">
+                            G
+                        </div>
+
+                        <span>Google</span>
+                    </button>
+
+
+                    <!-- YouTube -->
+                    <button
+                        class="quick-card"
+                        data-url="https://www.youtube.com"
+                        data-name="YouTube"
+                    >
+                        <div class="quick-icon">
+                            ▶
+                        </div>
+
+                        <span>YouTube</span>
+                    </button>
+
+
+                    <!-- Gmail -->
+                    <button
+                        class="quick-card"
+                        data-url="https://mail.google.com"
+                        data-name="Gmail"
+                    >
+                        <div class="quick-icon">
+                            ✉
+                        </div>
+
+                        <span>Gmail</span>
+                    </button>
+
+
+                    <!-- Bing -->
+                    <button
+                        class="quick-card"
+                        data-url="https://www.bing.com"
+                        data-name="Bing"
+                    >
+                        <div class="quick-icon">
+                            B
+                        </div>
+
+                        <span>Bing</span>
+                    </button>
+
+
+                    <!-- Microsoft -->
+                    <button
+                        class="quick-card"
+                        data-url="https://www.microsoft.com"
+                        data-name="Microsoft"
+                    >
+                        <div class="quick-icon">
+                            ▦
+                        </div>
+
+                        <span>Microsoft</span>
+                    </button>
+
+
+                    <!-- GitHub -->
+                    <button
+                        class="quick-card"
+                        data-url="https://github.com"
+                        data-name="GitHub"
+                    >
+                        <div class="quick-icon">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+
+                        <span>GitHub</span>
+                    </button>
+
+
+                    <!-- Add -->
+                    <button
+                        id="quickAddCard"
+                        class="quick-card add-shortcut-card"
+                    >
+                        <div class="quick-icon">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+
+                        <span>افزودن</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SERVICES
+            ================================================== -->
+
+            <section
+                id="servicesSection"
+                class="services-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>خدمات</h2>
+                        <p>دسترسی سریع به سرویس‌های محبوب</p>
+                    </div>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <!-- Google -->
+                    <a
+                        href="https://www.google.com"
+                        class="service-card google-service"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-google"></i>
+
+                        <div>
+                            <strong>Google</strong>
+                            <span>Search • Gmail • Drive • Maps</span>
+                        </div>
+                    </a>
+
+
+                    <!-- Microsoft -->
+                    <a
+                        href="https://www.microsoft.com"
+                        class="service-card microsoft-service"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-microsoft"></i>
+
+                        <div>
+                            <strong>Microsoft</strong>
+                            <span>Edge • Outlook • OneDrive</span>
+                        </div>
+                    </a>
+
+
+                    <!-- YouTube -->
+                    <a
+                        href="https://www.youtube.com"
+                        class="service-card"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-youtube"></i>
+
+                        <div>
+                            <strong>YouTube</strong>
+                            <span>Videos & Entertainment</span>
+                        </div>
+                    </a>
+
+
+                    <!-- GitHub -->
+                    <a
+                        href="https://github.com"
+                        class="service-card"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-brands fa-github"></i>
+
+                        <div>
+                            <strong>GitHub</strong>
+                            <span>Code & Projects</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 WIDGET AREA
+            ================================================== -->
+
+            <section
+                id="widgetArea"
+                class="widget-area"
+            >
+
+                <div
+                    id="clockWidget"
+                    class="widget"
+                >
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <div>
+                        <span>ساعت</span>
+                        <strong id="clock">--:--</strong>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="dateWidget"
+                    class="widget"
+                >
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <div>
+                        <span>امروز</span>
+                        <strong id="date">---</strong>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="networkWidget"
+                    class="widget"
+                >
+
+                    <i class="fa-solid fa-wifi"></i>
+
+                    <div>
+                        <span>وضعیت شبکه</span>
+                        <strong id="networkStatus">
+                            آنلاین
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================================
+             BOOKMARKS PAGE
+        ================================================== -->
+
+        <section
+            id="bookmarksPage"
+            class="page"
+            hidden
+        >
+
+            <div class="page-header">
+
+                <h2>
+                    <i class="fa-solid fa-star"></i>
+                    نشان‌شده‌ها
+                </h2>
+
+                <button id="addBookmarkButton">
+                    <i class="fa-solid fa-plus"></i>
+                    افزودن
+                </button>
+
+            </div>
+
+            <div
+                id="bookmarksContainer"
+                class="content-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             HISTORY PAGE
+        ================================================== -->
+
+        <section
+            id="historyPage"
+            class="page"
+            hidden
+        >
+
+            <div class="page-header">
+
+                <h2>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    تاریخچه
+                </h2>
+
+                <button id="clearHistoryButton">
+                    پاک کردن تاریخچه
+                </button>
+
+            </div>
+
+            <div
+                id="historyContainer"
+                class="history-container"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         PROFILE PANEL
+    ====================================================== -->
+
+    <aside
+        id="profilePanel"
+        class="side-panel profile-panel"
+        hidden
+    >
+
+        <div class="panel-header">
+
+            <h2>پروفایل</h2>
+
+            <button
+                id="closeProfileButton"
+                class="close-button"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div class="profile-content">
+
+            <div
+                id="largeProfileAvatar"
+                class="large-profile-avatar"
+            >
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+
+            <h3 id="accountName">
+                مهمان
+            </h3>
+
+            <p id="accountEmail">
+                برای اتصال حساب وارد شوید
+            </p>
+
+
+            <div class="account-providers">
+
+                <button
+                    id="googleLoginButton"
+                    class="account-button google-button"
+                >
+                    <i class="fa-brands fa-google"></i>
+                    ورود با Google
+                </button>
+
+
+                <button
+                    id="microsoftLoginButton"
+                    class="account-button microsoft-button"
+                >
+                    <i class="fa-brands fa-microsoft"></i>
+                    ورود با Microsoft
+                </button>
+
+            </div>
+
+
+            <div
+                id="accountServices"
+                class="account-services"
+                hidden
+            >
+
+                <h4>سرویس‌های شما</h4>
+
+                <div class="account-service-grid">
+
+                    <button>
+                        <i class="fa-solid fa-envelope"></i>
+                        ایمیل
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-cloud"></i>
+                        فضای ابری
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-calendar"></i>
+                        تقویم
+                    </button>
+
+                    <button>
+                        <i class="fa-solid fa-user"></i>
+                        حساب
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         SETTINGS PANEL
+    ====================================================== -->
+
+    <aside
+        id="settingsPanel"
+        class="side-panel settings-panel"
+        hidden
+    >
+
+        <div class="panel-header">
+
+            <h2>
+                <i class="fa-solid fa-sliders"></i>
+                تنظیمات Nexora
+            </h2>
+
+            <button
+                id="closeSettingsButton"
+                class="close-button"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div class="settings-content">
+
+            <!-- Appearance -->
+            <section class="settings-group">
+
+                <h3>ظاهر</h3>
+
+                <button
+                    class="setting-row"
+                    data-setting="light"
+                >
+                    <i class="fa-solid fa-sun"></i>
+
+                    <span>
+                        <strong>Light Mode</strong>
+                        <small>حالت روشن</small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="setting-row"
+                    data-setting="dark"
+                >
+                    <i class="fa-solid fa-moon"></i>
+
+                    <span>
+                        <strong>Dark Mode</strong>
+                        <small>حالت تاریک</small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="setting-row"
+                    data-setting="gaming"
+                >
+                    <i class="fa-solid fa-gamepad"></i>
+
+                    <span>
+                        <strong>Gaming Mode</strong>
+                        <small>افکت‌های گیمینگ پیشرفته</small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="setting-row"
+                    data-setting="system"
+                >
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+
+                    <span>
+                        <strong>System</strong>
+                        <small>هماهنگ با سیستم</small>
+                    </span>
+
+                </button>
+
+            </section>
+
+
+            <!-- Customization -->
+            <section class="settings-group">
+
+                <h3>شخصی‌سازی</h3>
+
+                <button
+                    id="themeStudioButton"
+                    class="setting-row"
+                >
+                    <i class="fa-solid fa-palette"></i>
+
+                    <span>
+                        <strong>Theme Studio</strong>
+                        <small>ساخت تم اختصاصی</small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="customizeLayoutButton"
+                    class="setting-row"
+                >
+                    <i class="fa-solid fa-table-cells-large"></i>
+
+                    <span>
+                        <strong>Customize Layout</strong>
+                        <small>جابه‌جایی عناصر صفحه</small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="backgroundButton"
+                    class="setting-row"
+                >
+                    <i class="fa-solid fa-image"></i>
+
+                    <span>
+                        <strong>Background</strong>
+                        <small>تغییر تصویر پس‌زمینه</small>
+                    </span>
+
+                </button>
+
+            </section>
+
+
+            <!-- Performance -->
+            <section class="settings-group">
+
+                <h3>عملکرد</h3>
+
+                <label class="switch-row">
+
+                    <span>
+                        حالت عملکرد بالا
+                    </span>
+
+                    <input
+                        id="highPerformance"
+                        type="checkbox"
+                    >
+
+                    <span class="switch"></span>
+
+                </label>
+
+
+                <label class="switch-row">
+
+                    <span>
+                        کاهش انیمیشن‌ها
+                    </span>
+
+                    <input
+                        id="reduceMotion"
+                        type="checkbox"
+                    >
+
+                    <span class="switch"></span>
+
+                </label>
+
+            </section>
+
+
+            <!-- Privacy -->
+            <section class="settings-group">
+
+                <h3>حریم خصوصی</h3>
+
+                <label class="switch-row">
+
+                    <span>
+                        پیشنهادهای جست‌وجو
+                    </span>
+
+                    <input
+                        id="searchSuggestionsEnabled"
+                        type="checkbox"
+                        checked
+                    >
+
+                    <span class="switch"></span>
+
+                </label>
+
+
+                <label class="switch-row">
+
+                    <span>
+                        ذخیره تاریخچه
+                    </span>
+
+                    <input
+                        id="historyEnabled"
+                        type="checkbox"
+                        checked
+                    >
+
+                    <span class="switch"></span>
+
+                </label>
+
+            </section>
+
+
+            <!-- Data -->
+            <section class="settings-group">
+
+                <h3>داده‌ها</h3>
+
+                <button
+                    id="exportSettingsButton"
+                    class="setting-row"
+                >
+                    <i class="fa-solid fa-file-export"></i>
+
+                    <span>
+                        <strong>Export</strong>
+                        <small>خروجی گرفتن از تنظیمات</small>
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="importSettingsButton"
+                    class="setting-row"
+                >
+                    <i class="fa-solid fa-file-import"></i>
+
+                    <span>
+                        <strong>Import</strong>
+                        <small>وارد کردن تنظیمات</small>
+                    </span>
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         ADD SHORTCUT MODAL
+    ====================================================== -->
+
+    <div
+        id="shortcutModal"
+        class="modal"
+        hidden
+    >
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <h2>
+                    افزودن سایت
+                </h2>
+
+                <button
+                    id="closeShortcutModal"
+                    class="close-button"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <label>
+                نام سایت
+                <input
+                    id="shortcutName"
+                    type="text"
+                    placeholder="مثلاً دیسکورد"
+                >
+            </label>
+
+
+            <label>
+                آدرس سایت
+                <input
+                    id="shortcutUrl"
+                    type="url"
+                    placeholder="https://example.com"
+                >
+            </label>
+
+
+            <button
+                id="saveShortcutButton"
+                class="primary-button"
+            >
+                <i class="fa-solid fa-plus"></i>
+                افزودن
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         THEME STUDIO MODAL
+    ====================================================== -->
+
+    <div
+        id="themeStudioModal"
+        class="modal"
+        hidden
+    >
+
+        <div class="modal-box theme-studio">
+
+            <div class="modal-header">
+
+                <h2>
+                    <i class="fa-solid fa-palette"></i>
+                    Theme Studio
+                </h2>
+
+                <button
+                    id="closeThemeStudio"
+                    class="close-button"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="theme-options">
+
+                <label>
+                    رنگ اصلی
+                    <input
+                        id="accentColor"
+                        type="color"
+                        value="#5865f2"
+                    >
+                </label>
+
+
+                <label>
+                    رنگ پس‌زمینه
+                    <input
+                        id="backgroundColor"
+                        type="color"
+                        value="#080a0f"
+                    >
+                </label>
+
+
+                <label>
+                    شفافیت
+                    <input
+                        id="glassOpacity"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="75"
+                    >
+                </label>
+
+            </div>
+
+
+            <button
+                id="saveThemeButton"
+                class="primary-button"
+            >
+                ذخیره تم
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    >
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            انجام شد
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         MOBILE NAVIGATION
+    ====================================================== -->
+
+    <nav
+        id="mobileNavigation"
+        class="mobile-navigation"
+    >
+
+        <button
+            data-page="home"
+            class="mobile-nav-button active"
+        >
+            <i class="fa-solid fa-house"></i>
+            <span>خانه</span>
+        </button>
+
+
+        <button
+            id="mobileSearchButton"
+            class="mobile-nav-button mobile-search-button"
+        >
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>جست‌وجو</span>
+        </button>
+
+
+        <button
+            data-page="bookmarks"
+            class="mobile-nav-button"
+        >
+            <i class="fa-solid fa-star"></i>
+            <span>نشان‌ها</span>
+        </button>
+
+
+        <button
+            id="mobileSettingsButton"
+            class="mobile-nav-button"
+        >
+            <i class="fa-solid fa-gear"></i>
+            <span>تنظیمات</span>
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- =========================================================
+     HIDDEN FILE INPUTS
+========================================================= -->
+
+<input
+    id="backgroundFileInput"
+    type="file"
+    accept="image/*"
+    hidden
+>
+
+<input
+    id="themeImportInput"
+    type="file"
+    accept=".json,application/json"
+    hidden
+>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="app.js"></script>
+
+</body>
+</html>
